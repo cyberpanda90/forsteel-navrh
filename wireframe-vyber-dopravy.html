@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wireframe kroku dopravy a platby Forsteel.">
+  <title>Doprava a platba · Wireframe Forsteel</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #262626;
+  --muted: #565656;
+  --line: #d3d3d3;
+  --surface: #f3f3f3;
+  --paper: #fff;
+  --button: #333;
+  --mobile-bar: calc(76px + env(safe-area-inset-bottom));
+  font: 15px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f8f8f8;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, dl, dd, ol { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+button, input { color: inherit; font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .48; }
+:focus-visible { outline: 2px solid #444; outline-offset: 2px; }
+.wrap { width: min(100% - 48px, 1312px); margin-inline: auto; }
+.cart-muted { color: var(--muted); font-size: 13px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+.cart-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.cart-header-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 74px; padding-block: 10px; }
+.cart-logo { display: grid; place-items: center; min-width: 164px; min-height: 44px; padding: 6px 12px; border: 1px solid #bbb; background: var(--surface); font-weight: 750; text-decoration: none; }
+.cart-contact { display: grid; text-align: right; }
+.cart-contact span { color: var(--muted); font-size: 12px; }
+.cart-contact a { font-size: 14px; font-weight: 700; }
+.cart-main { padding-top: 20px; padding-bottom: 52px; }
+.checkout-progress ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; }
+.checkout-progress li { display: flex; align-items: center; gap: 8px; padding: 8px 0 10px; border-bottom: 2px solid #ddd; color: var(--muted); font-size: 13px; }
+.checkout-progress [aria-current] { border-color: #444; color: var(--ink); font-weight: 700; }
+.step-number { display: grid; flex: 0 0 26px; min-height: 26px; place-items: center; border: 1px solid #bbb; border-radius: 50%; background: var(--paper); font-variant-numeric: tabular-nums; }
+[aria-current] .step-number { border-color: var(--button); color: white; background: var(--button); }
+.cart-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-block: 24px 16px; }
+h1 { font-size: clamp(29px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -.035em; }
+h2 { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.2; letter-spacing: -.018em; }
+.back-to-shop { color: var(--muted); font-size: 14px; font-weight: 650; }
+.cart-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 358px); align-items: start; gap: clamp(16px, 2.5vw, 34px); }
+.cart-layout:has(.cart-summary[hidden]) { display: block; }
+.cart-products, .cart-summary, .coupon, .cart-empty { border: 1px solid var(--line); background: var(--paper); }
+.cart-products-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px 12px; padding: 16px 18px; }
+.cart-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.column-stock { width: 14%; }
+.column-quantity { width: 120px; }
+.column-price { width: 11%; }
+.column-unit { width: 8%; }
+.column-total { width: 14%; }
+.item-columns { border-block: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; }
+.item-columns th { padding: 8px; }
+.item-columns :first-child, .cart-item-row > :first-child { padding-left: 18px; }
+.item-columns :last-child, .cart-item-row > :last-child { padding-right: 18px; }
+.item-columns :is(:nth-child(4), :last-child), .item-price, .item-total { text-align: right; }
+.item-columns :nth-child(5), .item-unit { text-align: center; }
+.cart-item-row > :is(th, td) { padding: 12px 8px; vertical-align: middle; }
+.cart-item-row th { font-weight: 400; }
+.item-price { font-size: 13px; font-weight: 650; }
+.item-unit { color: var(--muted); font-size: 13px; }
+.item-product { display: grid; grid-template-columns: clamp(50px, 5.4vw, 76px) minmax(0, 1fr); align-items: center; gap: 12px; }
+.item-photo { aspect-ratio: 1; border: 1px solid var(--line); background: linear-gradient(to top right, transparent calc(50% - .5px), #d0d0d0 50%, transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), #d0d0d0 50%, transparent calc(50% + .5px)), #ededed; }
+.item-product h3 { font-size: 16px; line-height: 1.3; }
+.item-product h3 a { text-decoration: none; }
+.item-product h3 a:hover, .item-product h3 a:focus-visible { text-decoration: underline; }
+.item-product p, .item-stock small, .item-stock-note { display: block; color: var(--muted); font-size: 12px; }
+.item-product p { margin-top: 4px; }
+.item-stock strong { display: block; font-size: 13px; }
+.quantity-control { display: grid; grid-template-columns: 31px 40px 31px; }
+.quantity-control :is(button,input) { min-width: 0; min-height: 40px; padding: 0; border: 1px solid #b5b5b5; border-radius: 0; background: var(--paper); text-align: center; }
+.quantity-control input { appearance: textfield; border-inline: 0; }
+.quantity-control input::-webkit-inner-spin-button { appearance: none; }
+.quantity-control button { background: var(--surface); font-weight: 650; }
+.item-stock-note { margin-top: 4px; }
+.item-total strong { display: block; font-size: 16px; overflow-wrap: anywhere; }
+.text-button { padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }
+.item-remove { min-height: 28px; }
+.item-mobile-label { display: none; }
+.cart-tax-note { padding: 9px 18px; color: var(--muted); font-size: 12px; }
+.coupon { margin-top: 14px; padding: 11px 16px; }
+.coupon h2 { font-size: 16px; }
+.coupon form { display: flex; gap: 8px; margin-top: 9px; }
+.coupon input { flex: 1 1 200px; width: 100%; max-width: 280px; min-width: 0; min-height: 44px; padding: 6px 10px; border: 1px solid #aaa; border-radius: 0; font-size: 16px; }
+.coupon .cart-muted { margin-top: 5px; }
+.coupon [role='status']:not(:empty) { margin-top: 6px; font-size: 13px; font-weight: 650; }
+.cart-summary { position: sticky; top: 16px; padding: clamp(14px, 2vw, 24px); background: var(--surface); }
+.summary-lines { display: grid; gap: 8px; margin-block: 14px; font-size: 14px; }
+.summary-lines > div, .summary-total > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.summary-lines dd, .summary-total dd { text-align: right; white-space: nowrap; }
+.summary-lines button { display: block; }
+.summary-total { display: grid; gap: 2px; padding-block: 13px; border-top: 1px solid #bdbdbd; }
+.summary-total > div:first-child { flex-wrap: wrap; font-weight: 650; }
+.summary-total strong { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; letter-spacing: -.025em; }
+.cart-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 7px 12px; border: 1px solid #aaa; border-radius: 0; text-align: center; text-decoration: none; font-weight: 650; }
+.cart-next { width: 100%; border-color: var(--button); color: white; background: var(--button); }
+a.cart-next:hover { background: #454545; }
+.cart-button.secondary { background: var(--surface); }
+.cart-feedback { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 14px; padding: 9px 12px; border: 1px solid var(--line); background: var(--paper); font-size: 13px; }
+.cart-feedback button { min-height: 30px; font-size: inherit; }
+.cart-empty { padding: clamp(20px, 4vw, 48px); text-align: center; }
+.cart-empty .cart-button { width: auto; margin-top: 16px; }
+.cart-item-related td { padding: 0 18px 12px; border-bottom: 1px solid var(--line); }
+.item-related-panel { padding: 8px 10px 10px; background: var(--surface); }
+.item-related-panel h4 { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+.item-related-panel ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; }
+.item-related-panel li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 7px; padding: 6px 7px; background: var(--paper); }
+.item-related-panel strong { display: block; font-size: 13px; line-height: 1.25; }
+.item-related-panel small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+.cart-related-add { min-height: 36px; padding: 3px 8px; border: 1px solid #aaa; background: var(--surface); font-size: 12px; font-weight: 650; }
+.cart-related-add:hover { background: #e7e7e7; }
+.item-related-more { margin-top: 6px; }
+.item-related-more summary { width: fit-content; min-height: 32px; padding-block: 6px; cursor: pointer; font-size: 12px; font-weight: 650; }
+.item-related-more summary span { text-decoration: underline; text-underline-offset: 3px; }
+.item-related-more:not([open]) .related-collapse, .item-related-more[open] .related-expand { display: none; }
+.related-status:not(:empty) { margin-top: 5px; font-size: 12px; }
+.cart-mobile-bar { display: none; }
+.cart-footer { border-top: 1px solid var(--line); background: var(--surface); }
+.cart-footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 17px; color: var(--muted); font-size: 13px; }
+.cart-footer-inner span { font-weight: 700; }
+@media (max-width: 1100px) {
+  .cart-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); }
+  .item-columns :first-child, .cart-item-row > :first-child { padding-left: 12px; }
+  .item-columns :last-child, .cart-item-row > :last-child { padding-right: 12px; }
+  .cart-item-related td { padding-inline: 12px; }
+  .item-product { grid-template-columns: 48px minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 960px) {
+  .cart-layout { grid-template-columns: minmax(0, 1fr); }
+  .cart-summary { position: static; }
+}
+@media (max-width: 767px) {
+  html:has(.cart-mobile-bar:not([hidden])) { scroll-padding-bottom: var(--mobile-bar); }
+  body:has(.cart-mobile-bar:not([hidden])) { padding-bottom: var(--mobile-bar); }
+  .wrap { width: calc(100% - 32px); }
+  .cart-header-inner { min-height: 62px; }
+  .cart-logo { min-width: 128px; min-height: 40px; }
+  .cart-main { padding-block: 14px 26px; }
+  .checkout-progress ol { gap: 6px; }
+  .checkout-progress li { display: grid; align-content: start; justify-items: start; gap: 5px; font-size: 11px; line-height: 1.3; }
+  .step-number { width: 24px; min-height: 24px; }
+  .cart-heading { flex-wrap: wrap; margin-block: 19px 13px; }
+  .back-to-shop { font-size: 13px; }
+  .cart-products-heading, .cart-tax-note { padding-inline: 12px; }
+  .cart-products-heading { border-bottom: 1px solid var(--line); }
+  .cart-table, .cart-item, .cart-item-related, .cart-item-related td { display: block; }
+  .cart-table :is(thead, colgroup) { display: none; }
+  .cart-item-row { display: grid; grid-template-columns: minmax(103px, 1.2fr) minmax(50px, .9fr) minmax(66px, 1fr); grid-template-areas: 'product product product' 'stock stock stock' 'quantity price total' 'quantity unit total'; align-items: start; gap: 5px 8px; padding: 12px; }
+  .cart-item-row > :is(th, td) { padding: 0; }
+  .cart-item-row > :is(:first-child, :last-child) { padding: 0; }
+  .item-product-cell { grid-area: product; }
+  .item-stock { grid-area: stock; display: flex; align-items: baseline; gap: 5px; padding-left: 56px; }
+  .item-quantity { grid-area: quantity; }
+  .item-price { grid-area: price; }
+  .item-unit { grid-area: unit; text-align: right; font-size: 11px; line-height: 1; }
+  .item-total { grid-area: total; }
+  .item-mobile-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+  .quantity-control :is(input, button) { min-height: 44px; }
+  .quantity-control input { font-size: 16px; }
+  .item-total strong { font-size: 15px; }
+  .item-related-panel ul { grid-template-columns: minmax(0, 1fr); }
+  .cart-related-add { min-height: 44px; }
+  .item-related-more summary { min-height: 40px; }
+  .cart-summary .cart-next { display: none; }
+  .cart-mobile-bar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 16px calc(9px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); box-shadow: 0 -3px 12px #0001; }
+  .cart-mobile-bar small { display: block; color: var(--muted); font-size: 11px; }
+  .cart-mobile-bar strong { display: block; font-size: clamp(16px, 4.65vw, 22px); line-height: 1.2; }
+}
+
+.checkout-progress a { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.checkout-progress a:hover { text-decoration: underline; }
+.delivery-options { display: grid; min-width: 0; gap: 14px; }
+.delivery-context, .delivery-group { border: 1px solid var(--line); background: var(--paper); }
+.delivery-context { display: grid; grid-template-columns: minmax(0, 1fr) minmax(112px, 160px); gap: 12px; padding: 14px 18px; }
+.delivery-context dt { margin-bottom: 4px; font-size: 13px; font-weight: 650; }
+.delivery-context dd { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; padding: 6px 10px; border: 1px solid #bbb; font-size: 14px; }
+.delivery-context dd span { color: var(--muted); }
+.delivery-group header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 14px 18px 10px; }
+.delivery-group small, .delivery-items small { color: var(--muted); font-size: 12px; }
+.delivery-choices { display: grid; gap: 5px; margin: 0; padding: 0 12px 12px; list-style: none; }
+.delivery-choices li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 59px; padding: 8px 10px; border: 1px solid var(--line); }
+.delivery-choices [aria-current] { border-color: #777; background: var(--surface); }
+.delivery-choices strong { display: block; font-size: 14px; }
+.delivery-choices small { display: block; margin-top: 2px; }
+.choice-mark { display: grid; width: 18px; height: 18px; place-items: center; border: 1px solid #aaa; border-radius: 50%; background: var(--paper); }
+[aria-current] .choice-mark { border-color: #555; }
+[aria-current] .choice-mark::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #444; }
+.delivery-unavailable { color: var(--muted); background: #fafafa; }
+.delivery-choice-price { white-space: nowrap; font-size: 13px; font-weight: 700; }
+.delivery-items { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.delivery-items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; font-size: 13px; }
+.delivery-items strong { display: block; font-weight: 620; line-height: 1.25; }
+.delivery-items small { display: block; margin-top: 2px; }
+.delivery-items b { font-weight: 650; white-space: nowrap; }
+.delivery-fees { padding-top: 10px; border-top: 1px solid var(--line); }
+@media (max-width: 767px) {
+  .checkout-progress a { display: grid; justify-items: start; gap: 5px; }
+  .delivery-context { grid-template-columns: minmax(0, 1fr) minmax(84px, .55fr); gap: 8px; padding: 10px 12px; }
+  .delivery-group header { padding-inline: 12px; }
+  .delivery-choices { padding-inline: 8px; }
+  .delivery-choices li { gap: 7px; padding-inline: 8px; }
+}
+</style>
+<style>
+.cart-main :is(.item-related-panel, .delivery-items, .thanks-products) a:hover,
+.cart-main :is(.item-related-panel, .delivery-items, .thanks-products) a:focus-visible { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <header class="cart-header">
+    <div class="wrap cart-header-inner">
+      <a class="cart-logo" href="index.html" aria-label="Forsteel, úvodní stránka">forsteel.eu</a>
+      <div class="cart-contact"><span>Pomoc s objednávkou</span><a href="tel:+420725484284">+420 725 484 284</a></div>
+    </div>
+  </header>
+  <main class="wrap cart-main delivery-main">
+  <nav class="checkout-progress" aria-label="Postup objednávky">
+    <ol>
+      <li><a href="wireframe-kosik.html"><span class="step-number">1</span> Košík</a></li>
+      <li aria-current="step"><span class="step-number">2</span> Doprava a platba</li>
+      <li><span class="step-number">3</span> Vaše údaje</li>
+    </ol>
+  </nav>
+  <div class="cart-heading">
+    <h1>Doprava a platba</h1>
+    <a class="back-to-shop" href="wireframe-kosik.html">← Zpět do košíku</a>
+  </div>
+  <div class="cart-layout delivery-layout">
+    <div class="delivery-options">
+      <dl class="delivery-context">
+        <div><dt>Země doručení</dt><dd>Česká republika <span aria-hidden="true">⌄</span></dd></div>
+        <div><dt>Měna</dt><dd>CZK <span aria-hidden="true">⌄</span></dd></div>
+      </dl>
+      <section class="delivery-group" aria-labelledby="delivery-title">
+        <header><h2 id="delivery-title">Způsob dopravy</h2><small>Ceny včetně DPH</small></header>
+        <ul class="delivery-choices"><li aria-current="true">
+      <span class="choice-mark" aria-hidden="true"></span>
+      <p><strong>Paletová přeprava</strong><small>Pro nadrozměrné zboží. Cena se může upřesnit podle dodací adresy.</small></p>
+      <span class="delivery-choice-price">605 Kč</span>
+    </li>
+        <li>
+      <span class="choice-mark" aria-hidden="true"></span>
+      <p><strong>Osobní odběr v Mstěticích</strong><small>Po předchozí domluvě. Cena zahrnuje manipulační poplatek.</small></p>
+      <span class="delivery-choice-price">72,60 Kč</span>
+    </li>
+        <li>
+      <span class="choice-mark" aria-hidden="true"></span>
+      <p><strong>Osobní odběr nadrozměrného zboží</strong><small>Mstětice, po předchozí domluvě.</small></p>
+      <span class="delivery-choice-price">133,10 Kč</span>
+    </li></ul>
+      </section>
+      <section class="delivery-group" aria-labelledby="payment-title">
+        <header><h2 id="payment-title">Způsob platby</h2><small>Ceny včetně DPH</small></header>
+        <ul class="delivery-choices"><li aria-current="true">
+      <span class="choice-mark" aria-hidden="true"></span>
+      <p><strong>Dobírka</strong><small>Zaplatíte při převzetí zásilky.</small></p>
+      <span class="delivery-choice-price">Zdarma</span>
+    </li>
+        <li class="delivery-unavailable">
+      <span class="choice-mark" aria-hidden="true"></span>
+      <p><strong>Dobírka na výdejním místě</strong><small>Pro zvolenou dopravu není k dispozici.</small></p>
+      <span class="delivery-choice-price">24,20 Kč</span>
+    </li>
+        <li>
+      <span class="choice-mark" aria-hidden="true"></span>
+      <p><strong>Zálohová faktura</strong></p>
+      <span class="delivery-choice-price">Zdarma</span>
+    </li></ul>
+      </section>
+    </div>
+    <aside class="cart-summary" aria-labelledby="delivery-summary-title">
+      <h2 id="delivery-summary-title">Rekapitulace</h2>
+      <ul class="delivery-items" aria-label="Položky objednávky"><li><div><strong><a href="wireframe-produkt.html">Magnetická vrtačka N.KO MINI-35</a></strong><small>1 ks</small></div><b>9 899 Kč</b></li>
+        <li><div><strong><a href="wireframe-produkt.html">Korunkový vrták HSS SILVER, 30 mm</a></strong><small>Ø 18 mm · 2 ks</small></div><b>630 Kč</b></li>
+        <li><div><strong><a href="wireframe-produkt.html">Magnetická vrtačka ALFRA ROTABEST 40 RL-E</a></strong><small>Pronájem · 3 dny</small></div><b>2 385 Kč</b></li></ul>
+      <dl class="summary-lines delivery-fees">
+        <div><dt>Zboží bez DPH</dt><dd>12 914 Kč</dd></div>
+        <div><dt>Doprava bez DPH</dt><dd>500 Kč</dd></div>
+        <div><dt>Platba</dt><dd>Zdarma</dd></div>
+      </dl>
+      <dl class="summary-total">
+        <div><dt>Celkem včetně DPH</dt><dd><strong>16 230,94 Kč</strong></dd></div>
+        <div class="cart-muted"><dt>Celkem bez DPH</dt><dd>13 414 Kč</dd></div>
+      </dl>
+      <a class="cart-button cart-next" href="wireframe-vase-udaje.html">Pokračovat k údajům <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+  <div class="cart-mobile-bar">
+    <p><small>Celkem včetně DPH</small><strong>16 230,94 Kč</strong></p>
+    <a class="cart-button cart-next" href="wireframe-vase-udaje.html">Pokračovat <span aria-hidden="true">→</span></a>
+  </div>
+</main>
+  <footer class="cart-footer">
+    <div class="wrap cart-footer-inner"><span>Forsteel.eu</span><a href="https://www.forsteel.eu/obchodni-podminky/">Obchodní podmínky</a><a href="index.html#pomoc">Pomoc s nákupem</a></div>
+  </footer>
+  
+</body>
+</html>
