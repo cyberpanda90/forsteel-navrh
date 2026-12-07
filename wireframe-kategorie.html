@@ -1075,9 +1075,280 @@ footer{--display:system-ui,sans-serif;--dark-text:#333;--dark-accent:#333;backgr
 .catalog-department > summary > .wire-category-link { display: flex; flex: 1; align-items: center; align-self: stretch; min-width: 0; }
 .footer-brand > .footer-logo { display: block; margin: 0; text-decoration: none; }
 </style>
+<style id="wireframe-header-orders">
+.header-main > .header-order-links {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: start;
+  gap: 3px;
+}
+
+.header-order-links a {
+  color: #333;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+@media (701px <= width <= 1000px) {
+  .header-main:has(> .header-order-links) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand nav actions" "search search orders";
+    gap: 12px 20px;
+  }
+
+  .header-main:has(> .header-order-links) > .brand { grid-area: brand; justify-self: start; }
+  .header-main:has(> .header-order-links) > nav { grid-area: nav; }
+  .header-main:has(> .header-order-links) > .header-actions { grid-area: actions; }
+  .header-main:has(> .header-order-links) > .search { grid-area: search; margin-left: 0; }
+  .header-main > .header-order-links { grid-area: orders; }
+}
+
+@media (max-width: 700px) {
+  .header-main:has(> .header-order-links) { row-gap: 11px; }
+  .header-main > .header-order-links { grid-column: 1 / -1; order: 6; }
+}
+</style>
+<style id="shared-wireframe-header">
+.shared-wireframe-header {
+  color: #333;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+.shared-wireframe-header .wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1376px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+.shared-wireframe-header :is(.utility, header) { border-bottom: 1px solid #ccc; }
+.shared-wireframe-header .utility { background: #eee; }
+.shared-wireframe-header .utility .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  gap: 14px;
+  font-size: 11px;
+}
+.shared-wireframe-header .utility a { margin-inline-start: auto; white-space: nowrap; color: #444; text-decoration: none; }
+.shared-wireframe-header header { background: #fff; }
+.shared-wireframe-header .header-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-height: 104px;
+  gap: clamp(16px, 1.8vw, 26px);
+}
+.shared-wireframe-header a.brand { display: block; min-width: 0; text-decoration: none; }
+.shared-wireframe-header .forsteel-lockup {
+  display: grid;
+  place-items: center;
+  width: clamp(150px, 14.5vw, 210px);
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid #bbb;
+  background: #f3f3f3;
+  color: #333;
+  font: 650 15px/1 system-ui, sans-serif;
+}
+.shared-wireframe-header .forsteel-lockup::before,
+.shared-wireframe-header .forsteel-lockup::after { content: none; }
+.shared-wireframe-header .search {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.shared-wireframe-header .search input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #bbb;
+  border-radius: 0;
+  background: #fff;
+  font: 14px/1.2 system-ui, sans-serif;
+}
+.shared-wireframe-header :is(.header-icon, .menu-toggle, .search button),
+.shared-wireframe-menu .catalog-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 12px;
+  margin: 0;
+  border: 1px solid #bbb;
+  border-radius: 0;
+  background: #eee;
+  color: #333;
+  font: 650 14px/1.2 system-ui, sans-serif;
+}
+.shared-wireframe-header svg { width: 20px; height: 20px; flex: none; }
+.shared-wireframe-header .header-actions { display: flex; flex: none; gap: 7px; justify-self: end; }
+.shared-wireframe-header .header-main > .menu-toggle { display: none; }
+.shared-wireframe-header .header-main > .header-order-links {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 20px);
+}
+.shared-wireframe-header .header-order-links a,
+.shared-wireframe-menu .catalog-order-links a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: #333;
+  font: 650 13px/1.3 system-ui, sans-serif;
+  text-decoration: none;
+}
+.shared-wireframe-header .header-order-links svg,
+.shared-wireframe-menu .catalog-order-links svg { width: 15px; height: 15px; flex: none; }
+.currency-switch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #aaa;
+  color: #333;
+  font: 650 10px/1.3 system-ui, sans-serif;
+}
+.currency-switch > span { padding: 2px 6px; }
+.currency-switch > [aria-current="true"] { background: #444; color: #fff; }
+.catalog-currency, .catalog-order-links { display: none; }
+@media (min-width: 1001px) {
+  .shared-wireframe-header .header-main > .header-order-links { padding-inline-end: 14px; border-inline-end: 1px solid #ccc; }
+}
+@media (701px <= width <= 1000px) {
+  .shared-wireframe-header .header-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "search orders";
+    padding-block: 20px;
+    gap: 12px 20px;
+  }
+  .shared-wireframe-header .header-main > .brand { grid-area: brand; justify-self: start; }
+  .shared-wireframe-header .header-main > .search { grid-area: search; }
+  .shared-wireframe-header .header-main > .header-actions { grid-area: actions; }
+  .shared-wireframe-header .header-main > .header-order-links { grid-area: orders; }
+}
+@media (max-width: 1000px) {
+  .shared-wireframe-header .wrap { padding-inline: 25px; }
+  .shared-wireframe-header .utility a span { display: none; }
+}
+@media (max-width: 700px) {
+  .shared-wireframe-header .wrap { padding-inline: 18px; }
+  .shared-wireframe-header .utility .wrap { gap: 8px; font-size: 9px; }
+  .shared-wireframe-header .header-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 11px 8px;
+    padding-block: 16px;
+  }
+  .shared-wireframe-header .header-main > .brand { justify-self: start; max-width: 100%; }
+  .shared-wireframe-header .search { grid-column: 1 / -1; order: 4; }
+  .shared-wireframe-header .header-actions { gap: 4px; }
+  .shared-wireframe-header :is(.header-icon, .menu-toggle) { min-width: 44px; padding: 0; }
+  .shared-wireframe-header .header-main > .menu-toggle { display: inline-flex; }
+  .shared-wireframe-header .header-main > .header-order-links,
+  .shared-wireframe-header .currency-switch--utility { display: none; }
+  html:has(.shared-wireframe-menu[open]) { overflow: hidden; }
+  .shared-wireframe-menu {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #f8f8f8;
+    color: #333;
+    overflow: auto;
+    overscroll-behavior: contain;
+    font: 14px/1.4 system-ui, sans-serif;
+  }
+  .shared-wireframe-menu .catalog-dialog-heading {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: max(10px, env(safe-area-inset-top)) 26px 10px;
+    border-bottom: 1px solid #ccc;
+    background: #f8f8f8;
+  }
+  .shared-wireframe-menu .catalog-dialog-heading h2 { margin: 0; font: 700 24px/1.15 system-ui, sans-serif; }
+  .shared-wireframe-menu .catalog-menu {
+    padding: 8px 18px max(18px, env(safe-area-inset-bottom));
+    background: #f8f8f8;
+    outline: none;
+  }
+  .shared-wireframe-menu .catalog-menu > h2,
+  .shared-wireframe-menu .catalog-help,
+  .shared-wireframe-menu :is(.catalog-panel-heading, .catalog-close) { display: none; }
+  .shared-wireframe-menu .catalog-menu a { text-decoration: none; color: inherit; }
+  .shared-wireframe-menu .catalog-department > summary,
+  .shared-wireframe-menu .rental-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 8px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .shared-wireframe-menu summary::-webkit-details-marker { display: none; }
+  .shared-wireframe-menu .wire-category-link { display: flex; flex: 1; align-items: center; padding: 0; }
+  .shared-wireframe-menu .catalog-chevron { width: 8px; height: 8px; border: solid #555; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+  .shared-wireframe-menu .rental-nav svg { width: 16px; height: 16px; order: 1; }
+  .shared-wireframe-menu .rental-nav > span { margin-inline-end: auto; }
+  .shared-wireframe-menu .catalog-department-panel { position: static; width: auto; padding: 6px 12px 12px; }
+  .shared-wireframe-menu :is(.catalog-panel-grid, .catalog-links) { margin: 0; padding: 0; list-style: none; }
+  .shared-wireframe-menu .catalog-panel-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .shared-wireframe-menu .catalog-card h4 { margin: 0; font-size: 13px; }
+  .shared-wireframe-menu .catalog-links { display: grid; padding-inline-start: 10px; }
+  .shared-wireframe-menu .catalog-links a::before { content: "– "; }
+  .shared-wireframe-menu .catalog-order-links { display: grid; margin-top: 8px; border-top: 1px solid #ccc; }
+  .shared-wireframe-menu .catalog-order-links a,
+  .shared-wireframe-menu .catalog-currency {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding-inline: 8px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .shared-wireframe-menu .catalog-order-links a { flex-direction: row-reverse; }
+  .shared-wireframe-menu .catalog-currency { border-top: 1px solid #ccc; }
+  .shared-wireframe-menu .currency-switch--menu { font-size: 11px; }
+}
+</style>
 </head>
 <body>
-<div class="wireframe-header"><div class="utility"><div class="wrap"><span>Technika pro profesionály od roku 2010</span><a href="tel:+420725484284">+420 725 484 284 <span>· Odborná pomoc 7:30–16:00</span></a></div></div><header><div class="wrap header-main"><a class="brand" href="index.html" aria-label="ForSteel — úvod"><span class="forsteel-lockup">forsteel.eu</span></a><nav aria-label="Hlavní navigace"><a href="wireframe-kategorie.html">Sortiment</a><a href="index.html#nko">N.KO <span>naše skupina</span></a><a href="index.html#pujcovna">Půjčovna</a></nav><form class="search" id="search" role="search" action="https://www.forsteel.eu/vyhledavani/"><input id="search-input" name="string" type="search" placeholder="Produkt, kód nebo parametr…" aria-label="Produkt, kód nebo parametr"><button type="submit" aria-label="Hledat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Hledat</span></button></form><div class="header-actions"><a class="header-icon" href="wireframe-kosik.html" aria-label="Košík"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></a><a class="header-icon" href="https://www.forsteel.eu/login/" aria-label="Přihlášení" title="Přihlášení"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a></div><button class="menu-toggle" type="button" aria-label="Otevřít sortiment" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobile-catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header><dialog class="catalog-dialog" id="mobile-catalog" aria-labelledby="mobile-catalog-title">
+<div class="wireframe-header shared-wireframe-header"><div class="utility"><div class="wrap"><span>Technika pro profesionály od roku 2010</span><a href="tel:+420725484284">+420 725 484 284 <span>· Odborná pomoc 7:30–16:00</span></a><span class="currency-switch currency-switch--utility" role="group" aria-label="Měna"><span aria-current="true">CZK</span><span>EUR</span></span></div></div>
+<header><div class="wrap header-main"><a class="brand" href="index.html" aria-label="ForSteel — úvod"><span class="forsteel-lockup">forsteel.eu</span></a><form class="search" id="search" role="search" action="https://www.forsteel.eu/vyhledavani/"><input id="search-input" name="string" type="search" placeholder="Produkt, kód nebo parametr…" aria-label="Produkt, kód nebo parametr"><button type="submit" aria-label="Hledat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Hledat</span></button></form><div class="header-order-links">
+  <a role="link" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4v18h16V3h-4M9 2h6v4H9zM8 11h8M8 16h8"/></svg><span>Objednat podle kódů</span></a>
+  <a role="link" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg><span>Opakovat objednávku</span></a>
+</div><div class="header-actions"><a class="header-icon" href="wireframe-kosik.html" aria-label="Košík"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></a><a class="header-icon" href="https://www.forsteel.eu/login/" aria-label="Přihlášení" title="Přihlášení"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a></div><button class="menu-toggle" type="button" aria-label="Otevřít sortiment" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobile-catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header><dialog class="catalog-dialog shared-wireframe-menu" id="mobile-catalog" aria-labelledby="mobile-catalog-title">
   <div class="catalog-dialog-heading">
     <h2 id="mobile-catalog-title">Sortiment</h2>
     <button class="catalog-dialog-close" type="button" autofocus>Zavřít</button>
@@ -1343,7 +1614,10 @@ footer{--display:system-ui,sans-serif;--dark-text:#333;--dark-accent:#333;backgr
         </li>
       </ul>
     </div>
-  </details><a class="rental-nav" href="wireframe-kategorie.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v7l4 2"/></svg> Půjčovna strojů <span>/ den</span></a></nav><div class="catalog-help"><b>Víte, co potřebujete?</b><p>Nakupujte rovnou podle kódu.</p><a href="#search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4v18h16V3h-4M9 2h6v4H9zM8 11h8M8 16h8"/></svg> Rychlá objednávka</a></div></aside></div></div>
+  </details><a class="rental-nav" href="wireframe-kategorie.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v7l4 2"/></svg> Půjčovna strojů <span>/ den</span></a></nav><div class="catalog-help"><b>Víte, co potřebujete?</b><p>Nakupujte rovnou podle kódu.</p><a href="#search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4v18h16V3h-4M9 2h6v4H9zM8 11h8M8 16h8"/></svg> Rychlá objednávka</a></div><div class="header-order-links catalog-order-links">
+  <a role="link" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4v18h16V3h-4M9 2h6v4H9zM8 11h8M8 16h8"/></svg><span>Objednat podle kódů</span></a>
+  <a role="link" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg><span>Opakovat objednávku</span></a>
+</div><div class="catalog-currency"><span aria-hidden="true">Měna</span><span class="currency-switch currency-switch--menu" role="group" aria-label="Měna"><span aria-current="true">CZK</span><span>EUR</span></span></div></aside></div></div>
 <main class="wrap wireframe">
 <nav class="crumb" aria-label="Drobečková navigace"><a href="index.html">Úvod</a> / <a href="wireframe-kategorie.html">Sortiment</a> / <span aria-current="page">Zpracování oceli</span></nav>
 <section class="intro" aria-labelledby="category-title">
