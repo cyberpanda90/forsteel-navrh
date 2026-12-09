@@ -1156,7 +1156,13 @@ footer{--display:system-ui,sans-serif;--dark-text:#333;--dark-accent:#333;backgr
   .detail-related > .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 751px) and (max-width: 940px) {
-  .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'gallery summary' 'gallery purchase'; }
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: max-content 1fr;
+    grid-template-areas:
+      'gallery purchase'
+      'summary purchase';
+  }
 }
 @media (max-width: 750px) {
   html:has(.detail-mobile-cart) {
