@@ -1,0 +1,54 @@
+.wire-footer-methods {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 18px 36px;
+  padding-block: 20px;
+  border-top: 1px solid #ccc;
+  color: #444;
+}
+.wire-footer-methods h3 {
+  margin: 0 0 8px;
+  color: #333;
+  font: 650 14px/1.35 system-ui, sans-serif;
+}
+.wire-footer-methods ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.wire-footer-methods li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  white-space: nowrap;
+  font: 500 13px/1.35 system-ui, sans-serif;
+}
+.wire-footer-methods .method-logo {
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #fff;
+}
+.wire-footer-methods .method-logo img {
+  display: block;
+  width: auto;
+  height: 18px;
+  max-width: 100%;
+  object-fit: contain;
+  border: 0;
+  background: transparent;
+  filter: grayscale(1);
+}
+.wire-footer-methods img[alt="PPL"] { height: 16px; }
+.wire-footer-methods .method-icon { flex: none; width: 18px; height: 18px; }
+@media (max-width: 1000px) {
+  .wire-footer-methods { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .wire-footer-methods ul { gap: 6px; }
+}

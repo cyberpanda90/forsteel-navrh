@@ -102,6 +102,9 @@ h2 { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.2; letter-spacing: -.01
 .cart-next { width: 100%; border-color: var(--button); color: white; background: var(--button); }
 a.cart-next:hover { background: #454545; }
 .cart-button.secondary { background: var(--surface); }
+.cart-quote { background: var(--paper); }
+.cart-quote:hover { border-color: var(--button); background: var(--surface); }
+.cart-summary-actions { display: grid; gap: 8px; }
 .cart-feedback { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 14px; padding: 9px 12px; border: 1px solid var(--line); background: var(--paper); font-size: 13px; }
 .cart-feedback button { min-height: 30px; font-size: inherit; }
 .cart-empty { padding: clamp(20px, 4vw, 48px); text-align: center; }
@@ -167,10 +170,16 @@ a.cart-next:hover { background: #454545; }
   .item-related-panel ul { grid-template-columns: minmax(0, 1fr); }
   .cart-related-add { min-height: 44px; }
   .item-related-more summary { min-height: 40px; }
-  .cart-summary .cart-next { display: none; }
-  .cart-mobile-bar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 16px calc(9px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); box-shadow: 0 -3px 12px #0001; }
+  .cart-summary-actions { display: none; }
+  .cart-mobile-bar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 9px 16px calc(9px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); box-shadow: 0 -3px 12px #0001; }
+  .cart-mobile-bar .cart-button { padding-inline: 9px; font-size: 14px; }
   .cart-mobile-bar small { display: block; color: var(--muted); font-size: 11px; }
   .cart-mobile-bar strong { display: block; font-size: clamp(16px, 4.65vw, 22px); line-height: 1.2; }
+}
+@media (max-width: 440px) {
+  :root { --mobile-bar: calc(104px + env(safe-area-inset-bottom)); }
+  .cart-mobile-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cart-mobile-bar > p { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 }
 </style>
 <style>
@@ -588,11 +597,15 @@ a.cart-next:hover { background: #454545; }
           <div><dt>Celkem včetně DPH</dt><dd><strong data-cart-gross>15 625,94 Kč</strong></dd></div>
           <div class="cart-muted"><dt>Celkem bez DPH</dt><dd id="cart-net">12 914 Kč</dd></div>
         </dl>
-        <a class="cart-button cart-next" href="wireframe-vyber-dopravy.html">Pokračovat k dopravě a platbě <span aria-hidden="true">→</span></a>
+        <div class="cart-summary-actions">
+          <a class="cart-button cart-next" href="wireframe-vyber-dopravy.html">Pokračovat k dopravě a platbě <span aria-hidden="true">→</span></a>
+          <a class="cart-button cart-quote" href="wireframe-vase-udaje.html?poptavka">Poptat zboží <span aria-hidden="true">→</span></a>
+        </div>
       </aside>
     </div>
     <div class="cart-mobile-bar" id="cart-mobile-bar">
       <p><small>Celkem včetně DPH</small><strong data-cart-gross>15 625,94 Kč</strong></p>
+      <a class="cart-button cart-quote" href="wireframe-vase-udaje.html?poptavka">Poptat zboží <span aria-hidden="true">→</span></a>
       <a class="cart-button cart-next" href="wireframe-vyber-dopravy.html">Pokračovat <span aria-hidden="true">→</span></a>
     </div>
   </main>
@@ -680,6 +693,8 @@ a.cart-next:hover { background: #454545; }
     const status = button.closest('.item-related-panel').querySelector('.related-status');
     const limit = Number(row.querySelector('input').max);
     if (count >= limit) {
+      if (relatedFeedback) relatedFeedback.textContent = '';
+      relatedFeedback = status;
       status.textContent = `Maximální počet pro tuto položku je ${limit} ks.`;
       return;
     }
@@ -688,8 +703,6 @@ a.cart-next:hover { background: #454545; }
       feedback.hidden = true;
     }
     updateCount(row, count + 1);
-    relatedFeedback = status;
-    status.textContent = `Přidáno: ${row.querySelector('h3').textContent} (${count + 1} ks v košíku).`;
   }
 
   cartProducts.addEventListener('input', event => {

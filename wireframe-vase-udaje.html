@@ -232,6 +232,9 @@ a.cart-next:hover { background: #454545; }
 .customer-preferences { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .customer-layout .summary-lines dt small { display: block; color: var(--muted); font-size: 12px; }
 .customer-terms { margin-block: 0; color: var(--muted); font-size: 12px; }
+.quote-from-cart [data-order-only] { display: none; }
+.quote-from-cart .checkout-progress ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quote-from-cart .customer-terms { margin-bottom: 12px; }
 .customer-quote-choice { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-block: 2px 6px; cursor: pointer; font-size: 14px; font-weight: 650; }
 .customer-quote-choice input { flex: 0 0 17px; width: 17px; height: 17px; margin: 0; accent-color: #444; cursor: inherit; }
 @media (max-width: 767px) {
@@ -259,13 +262,14 @@ a.cart-next:hover { background: #454545; }
   <nav class="checkout-progress" aria-label="Postup objednávky">
     <ol>
       <li><a href="wireframe-kosik.html"><span class="step-number">1</span> Košík</a></li>
-      <li><a href="wireframe-vyber-dopravy.html"><span class="step-number">2</span> Doprava a platba</a></li>
-      <li aria-current="step"><span class="step-number">3</span> Vaše údaje</li>
+      <li data-order-only><a href="wireframe-vyber-dopravy.html"><span class="step-number">2</span> Doprava a platba</a></li>
+      <li aria-current="step"><span class="step-number" data-quote-text="2">3</span> Vaše údaje</li>
     </ol>
   </nav>
   <div class="cart-heading">
     <h1>Informace o vás</h1>
-    <a class="back-to-shop" href="wireframe-vyber-dopravy.html">← Zpět k dopravě a platbě</a>
+    <a class="back-to-shop" href="wireframe-vyber-dopravy.html" data-order-only>← Zpět k dopravě a platbě</a>
+    <a class="back-to-shop" href="wireframe-kosik.html" id="quote-back" hidden>← Zpět do košíku</a>
   </div>
   <div class="cart-layout customer-layout">
     <div class="customer-fields">
@@ -292,9 +296,9 @@ a.cart-next:hover { background: #454545; }
           <div class="field-wide"><dt>Ulice a číslo domu<span class="field-required" aria-hidden="true">*</span><span class="visually-hidden"> (povinné)</span></dt><dd>Tovární 12</dd></div>
           <div><dt>Město<span class="field-required" aria-hidden="true">*</span><span class="visually-hidden"> (povinné)</span></dt><dd>Praha</dd></div>
           <div><dt>PSČ<span class="field-required" aria-hidden="true">*</span><span class="visually-hidden"> (povinné)</span></dt><dd>190 00</dd></div>
-          <div class="field-wide customer-fixed"><dt>Země<span class="field-required" aria-hidden="true">*</span><span class="visually-hidden"> (povinné)</span></dt><dd>Česká republika <small>Zvolená v dopravě</small></dd></div>
+          <div class="field-wide customer-fixed"><dt>Země<span class="field-required" aria-hidden="true">*</span><span class="visually-hidden"> (povinné)</span></dt><dd>Česká republika <small data-order-only>Zvolená v dopravě</small></dd></div>
         </dl>
-        <div class="customer-delivery-choice">
+        <div class="customer-delivery-choice" data-order-only>
           <p class="customer-choice"><span class="customer-check" aria-hidden="true"></span><span>Doručit na jinou adresu<span class="visually-hidden"> (Nezaškrtnuto)</span></span></p>
           <p class="customer-hint">Doručíme na fakturační adresu uvedenou výše.</p>
         </div>
@@ -310,21 +314,21 @@ a.cart-next:hover { background: #454545; }
       </section>
     </div>
     <aside class="cart-summary" id="customer-summary" aria-labelledby="customer-summary-title">
-      <h2 id="customer-summary-title">Rekapitulace</h2>
+      <h2 id="customer-summary-title" data-quote-text="Vaše poptávka">Rekapitulace</h2>
       <ul class="delivery-items" aria-label="Položky objednávky"><li><div><strong><a href="wireframe-produkt.html">Magnetická vrtačka N.KO MINI-35</a></strong><small>1 ks</small></div><b>9 899 Kč</b></li>
         <li><div><strong><a href="wireframe-produkt.html">Korunkový vrták HSS SILVER, 30 mm</a></strong><small>Ø 18 mm · 2 ks</small></div><b>630 Kč</b></li>
         <li><div><strong><a href="wireframe-produkt.html">Magnetická vrtačka ALFRA ROTABEST 40 RL-E</a></strong><small>Pronájem · 3 dny</small></div><b>2 385 Kč</b></li></ul>
       <dl class="summary-lines delivery-fees">
         <div><dt>Zboží bez DPH</dt><dd>12 914 Kč</dd></div>
-        <div><dt>Doprava bez DPH <small>Paletová přeprava</small></dt><dd>500 Kč</dd></div>
-        <div><dt>Platba <small>Dobírka</small></dt><dd>Zdarma</dd></div>
+        <div data-order-only><dt>Doprava bez DPH <small>Paletová přeprava</small></dt><dd>500 Kč</dd></div>
+        <div data-order-only><dt>Platba <small>Dobírka</small></dt><dd>Zdarma</dd></div>
       </dl>
       <dl class="summary-total">
-        <div><dt>Celkem včetně DPH</dt><dd><strong>16 230,94 Kč</strong></dd></div>
-        <div class="cart-muted"><dt>Celkem bez DPH</dt><dd>13 414 Kč</dd></div>
+        <div><dt>Celkem včetně DPH</dt><dd><strong data-quote-text="15 625,94 Kč">16 230,94 Kč</strong></dd></div>
+        <div class="cart-muted"><dt>Celkem bez DPH</dt><dd data-quote-text="12 914 Kč">13 414 Kč</dd></div>
       </dl>
-      <p class="customer-terms">Odesláním objednávky souhlasíte s <a href="https://www.forsteel.eu/obchodni-podminky/">obchodními podmínkami</a> a <a href="https://www.forsteel.eu/podminky-ochrany-osobnich-udaju/">podmínkami ochrany osobních údajů</a>.</p>
-      <label class="customer-quote-choice">
+      <p class="customer-terms"><span id="customer-submit-terms">Odesláním objednávky</span> souhlasíte s <a href="https://www.forsteel.eu/obchodni-podminky/">obchodními podmínkami</a> a <a href="https://www.forsteel.eu/podminky-ochrany-osobnich-udaju/">podmínkami ochrany osobních údajů</a>.</p>
+      <label class="customer-quote-choice" data-order-only>
         <input type="checkbox" id="customer-quote">
         <span>Mám zájem o cenovou nabídku</span>
       </label>
@@ -332,7 +336,7 @@ a.cart-next:hover { background: #454545; }
     </aside>
   </div>
   <div class="cart-mobile-bar customer-mobile-bar">
-    <p><small>Celkem včetně DPH</small><strong>16 230,94 Kč</strong></p>
+    <p><small>Celkem včetně DPH</small><strong data-quote-text="15 625,94 Kč">16 230,94 Kč</strong></p>
     <a class="cart-button cart-next" href="wireframe-dekovaci-stranka.html" data-customer-action>Objednat s povinností platby</a>
   </div>
   <script>
@@ -340,10 +344,22 @@ a.cart-next:hover { background: #454545; }
     const customerActions = document.querySelectorAll('[data-customer-action]');
     const orderLabel = customerActions[0].textContent;
     const orderDestination = customerActions[0].getAttribute('href');
+    const quoteFromCart = new URLSearchParams(location.search).has('poptavka');
+    if (quoteFromCart) {
+      document.documentElement.classList.add('quote-from-cart');
+      document.getElementById('quote-back').hidden = false;
+      document.querySelector('.checkout-progress').setAttribute('aria-label', 'Postup poptávky');
+      document.querySelector('.delivery-items').setAttribute('aria-label', 'Poptávané položky');
+      for (const element of document.querySelectorAll('[data-quote-text]')) {
+        element.textContent = element.dataset.quoteText;
+      }
+    }
 
     function updateCustomerActions() {
-      const label = quoteCheckbox.checked ? 'Odeslat poptávku' : orderLabel;
-      const destination = quoteCheckbox.checked ? orderDestination + '#poptavka' : orderDestination;
+      const isQuote = quoteFromCart || quoteCheckbox.checked;
+      const label = isQuote ? 'Odeslat poptávku' : orderLabel;
+      const destination = isQuote ? orderDestination + '#poptavka' : orderDestination;
+      document.getElementById('customer-submit-terms').textContent = isQuote ? 'Odesláním poptávky' : 'Odesláním objednávky';
       for (const action of customerActions) {
         action.textContent = label;
         action.setAttribute('href', destination);
