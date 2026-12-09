@@ -1076,7 +1076,8 @@ footer{--display:system-ui,sans-serif;--dark-text:#333;--dark-accent:#333;backgr
 .detail-wireframe h2 { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.2; }
 .detail-sheet > h1 { margin: 8px 0; text-wrap: balance; }
 .detail-lead { max-width: 72ch; margin: 0 0 24px; color: #555; }
-.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(250px, 305px); grid-template-areas: 'gallery summary purchase'; align-items: start; gap: 18px clamp(18px, 2.4vw, 35px); }
+.detail-body { --detail-column-gap: clamp(18px, 2.4vw, 35px); }
+.detail-grid { display: grid; align-items: start; gap: 18px var(--detail-column-gap); }
 .detail-summary { grid-area: summary; }
 .detail-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: #555; font-size: 13px; }
 .detail-meta strong { color: #333; }
@@ -1155,7 +1156,23 @@ footer{--display:system-ui,sans-serif;--dark-text:#333;--dark-accent:#333;backgr
 @media (min-width: 768px) {
   .detail-related > .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 751px) and (max-width: 940px) {
+@media (width > 940px) {
+  .detail-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(250px, 305px);
+    grid-template-areas:
+      'gallery summary purchase'
+      'information information purchase';
+    column-gap: var(--detail-column-gap);
+    align-items: start;
+  }
+  .detail-grid { display: contents; }
+  .detail-information { grid-area: information; grid-template-columns: subgrid; column-gap: inherit; }
+}
+@media (min-width: 751px) {
+  .detail-purchase { position: sticky; top: var(--purchase-sticky-top, auto); }
+}
+@media (750px < width <= 940px) {
   .detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: max-content 1fr;
@@ -1912,6 +1929,7 @@ footer{--display:system-ui,sans-serif;--dark-text:#333;--dark-accent:#333;backgr
     <p><strong>4,2 z 5</strong> · 29 hodnocení</p>
   </div>
   <p class="detail-lead">Kompaktní vrtačka pro montážní práce na ocelových konstrukcích. S korunkovým vrtákem zvládne otvory do průměru 35 mm.</p>
+  <div class="detail-body">
   <div class="detail-grid">
     <figure class="detail-gallery" aria-label="Galerie produktu">
       <button type="button" class="detail-photo photo" id="detail-zoom-open" aria-label="Zvětšit náhled produktu"></button>
@@ -2064,6 +2082,7 @@ footer{--display:system-ui,sans-serif;--dark-text:#333;--dark-accent:#333;backgr
       </section>
     </div>
   </div>
+  </div>
   </article>
   <section class="detail-related" id="detail-souvisejici" aria-labelledby="detail-related-title">
     <h2 id="detail-related-title">Související produkty</h2>
@@ -2202,6 +2221,17 @@ footer{--display:system-ui,sans-serif;--dark-text:#333;--dark-accent:#333;backgr
   document.getElementById('detail-zoom-open').addEventListener('click', () => zoom.showModal());
 
   const form = document.getElementById('detail-buy-form');
+
+  const purchasePanel = form.closest('.detail-purchase');
+  function updateStickyInset() {
+    const inset = 16;
+    const fits = purchasePanel.offsetHeight + 2 * inset <= document.documentElement.clientHeight;
+    purchasePanel.style.setProperty('--purchase-sticky-top', fits ? inset + 'px' : 'auto');
+  }
+  new ResizeObserver(updateStickyInset).observe(purchasePanel, { box: 'border-box' });
+  window.addEventListener('resize', updateStickyInset);
+  updateStickyInset();
+
   const mobileSubmit = document.querySelector('.detail-mobile-cart button');
   const totalPrice = document.getElementById('detail-total-price');
   const totalPriceInclVat = document.getElementById('detail-total-price-incl-vat');
