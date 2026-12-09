@@ -1,0 +1,110 @@
+/* Další stránka může načíst tento soubor za svými styly a přidat na <html>
+   třídu fs-interactions. Třídy fs-link, fs-button, fs-icon, fs-field, fs-tab
+   a fs-card patří interaktivním prvkům. Odkaz s obrázkovým bannerem používá fs-banner. Na tmavý blok patří fs-on-dark. */
+.fs-interactions {
+  --fs-link-hover: var(--rust, #a74210);
+  --fs-focus: var(--rust, #a74210);
+  --fs-icon-bg: var(--graphite, #212320);
+  --fs-icon-fg: #fff;
+  --fs-action-bg: #ff9a54;
+  --fs-action-fg: #24292c;
+  --fs-row-bg: #dfe7ef;
+  --fs-feedback-time: 140ms;
+}
+
+.fs-on-dark {
+  --fs-link-hover: var(--dark-accent, #ff9a54);
+  --fs-focus: var(--dark-accent, #ff9a54);
+  --fs-icon-bg: #3b3b40;
+  --fs-icon-fg: var(--dark-accent, #ff9a54);
+}
+
+.fs-button--dark {
+  --fs-action-bg: #424a50;
+  --fs-action-fg: #fff;
+}
+
+.fs-interactions :is(a[href], button:enabled, input:enabled, select:enabled, summary):focus-visible {
+  outline: 2px solid var(--fs-focus);
+  outline-offset: 3px;
+}
+
+.fs-interactions :is(.fs-field, .fs-menu-row, .fs-card--photo, .wire-category-link):focus-visible {
+  outline-offset: -3px;
+}
+
+/* Na světlé ploše pole musí být vnitřní obrys čitelný i v tmavé sekci. */
+.fs-interactions .fs-field:focus-visible {
+  outline-color: var(--rust, #a74210);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fs-interactions :where(.fs-button, .fs-icon, .fs-link, .fs-field, .fs-tab, .fs-logo, .fs-card-title, .fs-card-arrow) {
+    transition: color var(--fs-feedback-time), background-color var(--fs-feedback-time),
+                box-shadow var(--fs-feedback-time), opacity var(--fs-feedback-time);
+  }
+
+  .fs-interactions .fs-link:hover,
+  .fs-interactions .fs-card:hover .fs-card-title {
+    color: var(--fs-link-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .15em;
+  }
+
+  .fs-interactions .fs-button:where(:not(:disabled, [aria-disabled="true"])):hover {
+    background-color: var(--fs-action-bg);
+    color: var(--fs-action-fg);
+  }
+
+  .fs-interactions .fs-icon:hover,
+  .fs-interactions :is(.fs-card, .fs-banner):hover .fs-card-arrow {
+    background-color: var(--fs-icon-bg);
+    color: var(--fs-icon-fg);
+  }
+
+  .fs-interactions .fs-logo:hover {
+    opacity: .8;
+  }
+
+  .fs-interactions .fs-field:enabled:hover {
+    box-shadow: inset 0 0 0 2px var(--rust, #a74210);
+  }
+
+  .fs-interactions .fs-menu-row:hover,
+  .fs-interactions .fs-tab:where(:not(.active, [aria-pressed="true"], :disabled)):hover {
+    color: var(--rust, #a74210);
+    background-color: var(--fs-row-bg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.fs-banner, .fs-banner-with-cta) > img {
+    transition: scale 240ms ease-out;
+  }
+
+  :is(.fs-banner:hover, .fs-banner-with-cta:has(.fs-button:hover)) > img {
+    scale: 1.04;
+  }
+
+  .fs-card--photo:hover img {
+    transform: scale(1.035);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  :is(.fs-banner:hover, .fs-banner-with-cta:has(.fs-button:hover)) > img {
+    opacity: .88;
+  }
+
+  .fs-card--photo:hover {
+    outline: 2px solid var(--fs-link-hover);
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-interactions {
+    --fs-feedback-time: 0s;
+  }
+}
